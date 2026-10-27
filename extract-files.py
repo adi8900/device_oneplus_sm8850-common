@@ -89,7 +89,16 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .replace_needed('android.hardware.media.c2-V1-ndk.so', 'android.hardware.media.c2-V2-ndk.so'),
     'vendor/etc/perf/perfboostsconfig.xml': blob_fixup()
-        .regex_replace(r'Enable="false"', r'Enable="true"'),
+        .regex_replace(r'Enable="false"', r'Enable="true"')
+        .regex_replace(
+            r'(\n    </PerfBoost>)',
+            '\n\n        <!-- Expensive Rendering -->'
+            '\n        <!-- GPU - min clock 342 MHz -->'
+            '\n        <Config'
+            '\n            Id="0x000010A5" Enable="true" Timeout="0" Target="canoe"'
+            '\n            Resources="0x42830000, 342" />'
+            r'\1',
+        ),
     'vendor/etc/sensors/hals.conf': blob_fixup()
         .regex_replace(r'sensors\.qsh\.so', 'sensors.fusionlight.so'),
     (
