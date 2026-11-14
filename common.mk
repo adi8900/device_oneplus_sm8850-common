@@ -196,6 +196,9 @@ PRODUCT_COPY_FILES += \
 
 $(call soong_config_set_bool,qtidisplay,wcg_vendor_render_intents,true)
 
+# Dolby
+$(call inherit-product, vendor/sony/dolby/dolby-setup.mk)
+
 # Doze
 ifneq ($(TARGET_IS_TABLET),true)
 PRODUCT_PACKAGES += \
